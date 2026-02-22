@@ -1,0 +1,86 @@
+
+
+practica 1
+
+1 sudo apt update
+2 sudo apt install apache2 -y
+3 systemctl status apache2
+4 sudo mkdir -p /var/www/holamundo
+5 sudo nano /var/www/holamundo/index.html
+<h1>Hola Mundo</h1>
+6 sudo nano /etc/apache2/sites-available/holamundo.conf
+<VirtualHost *:80>
+    DocumentRoot /var/www/holamundo
+</VirtualHost>
+7 sudo a2ensite holamundo.conf
+8 sudo systemctl reload apache2
+9 sudo mkdir -p /var/www/datos
+10 sudo nano /var/www/datos/index.html
+<h1>Luis Ángel Peña Medrano</h1>
+<p>Matrícula: 20240998</p>
+<p>Materia: Sistemas Operativos 3</p>
+11 sudo nano /etc/apache2/ports.conf
+Listen 80
+Listen 8080
+12 sudo nano /etc/apache2/sites-available/datos.conf
+<VirtualHost *:8080>
+    DocumentRoot /var/www/datos
+</VirtualHost>
+13 sudo a2ensite datos.conf
+14 sudo systemctl restart apache2
+15 ss -tuln | grep :80
+16 ss -tuln | grep :8080
+
+PRACTICA 2
+
+1 sudo apt update
+2 sudo apt install postfix mailutils -y
+3 systemctl status postfix
+4 sudo systemctl start postfix
+5 sudo systemctl enable postfix
+6 sudo nano /etc/postfix/main.cf
+myhostname = debian
+myorigin = /etc/mailname
+inet_interfaces = all
+inet_protocols = all
+mydestination = $myhostname, localhost.$mydomain, localhost
+relayhost = 
+home_mailbox = Maildir/
+
+7 sudo systemctl restart postfix
+8 sudo postconf -n
+
+9 echo "Luis Ángel Peña Medrano - Matrícula 20240998" | mail -s "MambruSeFueALaGuerra" os3conadrian@gmail.com
+
+10 sudo tail -n 50 /var/log/mail.log
+
+
+PRACTICA 3
+
+1 sudo apt update
+2 sudo apt install cups cups-pdf -y
+3 systemctl status cups
+4 sudo systemctl start cups
+5 sudo systemctl enable cups
+6 sudo nano /etc/cups/cupsd.conf
+Port 631
+WebInterface Yes
+
+<Location />
+  Order allow,deny
+  Allow all
+</Location>
+
+<Location /admin>
+  Order allow,deny
+  Allow all
+</Location>
+
+<Location /admin/conf>
+  Order allow,deny
+  Allow all
+</Location>
+
+7 sudo systemctl restart cups
+8 ip a
+9 ss -tuln | grep 631
